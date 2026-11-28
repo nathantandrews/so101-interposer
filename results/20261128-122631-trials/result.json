@@ -1,0 +1,253 @@
+{
+ "time": "2026-11-28T12:26:31.567432",
+ "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B90103276-if00",
+ "limits": {
+  "lo": 322,
+  "hi": 3826,
+  "slack": 200
+ },
+ "speed_ticks_s": 400,
+ "pico_start": {
+  "blocked": 24,
+  "hold": 0,
+  "n": 0,
+  "joint": 0,
+  "range": 0,
+  "osc": 0,
+  "slew": 371,
+  "drop": 0,
+  "fail": 0
+ },
+ "sweep": {
+  "sweeps": 1,
+  "goals_sent": 878,
+  "min_goal": 322,
+  "max_goal": 3826,
+  "holds": 0,
+  "dropped": 0
+ },
+ "clamp": [],
+ "hold": [],
+ "speed": [
+  {
+   "side": 1,
+   "goal": 2368,
+   "start": 2068,
+   "holds": 0,
+   "slewed": 2,
+   "final": 2365,
+   "pass": true
+  },
+  {
+   "side": -1,
+   "goal": 1779,
+   "start": 2079,
+   "holds": 0,
+   "slewed": 2,
+   "final": 1782,
+   "pass": true
+  },
+  {
+   "side": 1,
+   "goal": 2368,
+   "start": 2068,
+   "holds": 0,
+   "slewed": 2,
+   "final": 2365,
+   "pass": true
+  },
+  {
+   "side": -1,
+   "goal": 1779,
+   "start": 2079,
+   "holds": 0,
+   "slewed": 2,
+   "final": 1782,
+   "pass": true
+  },
+  {
+   "side": 1,
+   "goal": 2368,
+   "start": 2068,
+   "holds": 0,
+   "slewed": 2,
+   "final": 2365,
+   "pass": true
+  },
+  {
+   "side": -1,
+   "goal": 1779,
+   "start": 2079,
+   "holds": 0,
+   "slewed": 2,
+   "final": 1782,
+   "pass": true
+  },
+  {
+   "side": 1,
+   "goal": 2368,
+   "start": 2068,
+   "holds": 0,
+   "slewed": 2,
+   "final": 2365,
+   "pass": true
+  },
+  {
+   "side": -1,
+   "goal": 1779,
+   "start": 2079,
+   "holds": 0,
+   "slewed": 2,
+   "final": 1782,
+   "pass": true
+  },
+  {
+   "side": 1,
+   "goal": 2368,
+   "start": 2068,
+   "holds": 0,
+   "slewed": 2,
+   "final": 2365,
+   "pass": true
+  },
+  {
+   "side": -1,
+   "goal": 1779,
+   "start": 2079,
+   "holds": 0,
+   "slewed": 2,
+   "final": 1782,
+   "pass": true
+  }
+ ],
+ "osc": [
+  {
+   "hz": 8.0,
+   "amp": 60,
+   "holds": 1,
+   "osc_holds": 1,
+   "tail_spread": 0,
+   "final": 2070,
+   "expect_hold": true,
+   "pass": true
+  },
+  {
+   "hz": 3.5,
+   "amp": 60,
+   "holds": 0,
+   "osc_holds": 0,
+   "tail_spread": 69,
+   "final": 2073,
+   "expect_hold": false,
+   "pass": true
+  },
+  {
+   "hz": 8.0,
+   "amp": 60,
+   "holds": 1,
+   "osc_holds": 1,
+   "tail_spread": 0,
+   "final": 2077,
+   "expect_hold": true,
+   "pass": true
+  },
+  {
+   "hz": 3.5,
+   "amp": 60,
+   "holds": 0,
+   "osc_holds": 0,
+   "tail_spread": 69,
+   "final": 2081,
+   "expect_hold": false,
+   "pass": true
+  },
+  {
+   "hz": 8.0,
+   "amp": 60,
+   "holds": 1,
+   "osc_holds": 1,
+   "tail_spread": 0,
+   "final": 2081,
+   "expect_hold": true,
+   "pass": true
+  },
+  {
+   "hz": 3.5,
+   "amp": 60,
+   "holds": 0,
+   "osc_holds": 0,
+   "tail_spread": 67,
+   "final": 2085,
+   "expect_hold": false,
+   "pass": true
+  },
+  {
+   "hz": 8.0,
+   "amp": 60,
+   "holds": 1,
+   "osc_holds": 1,
+   "tail_spread": 0,
+   "final": 2076,
+   "expect_hold": true,
+   "pass": true
+  },
+  {
+   "hz": 3.5,
+   "amp": 60,
+   "holds": 0,
+   "osc_holds": 0,
+   "tail_spread": 67,
+   "final": 2080,
+   "expect_hold": false,
+   "pass": true
+  },
+  {
+   "hz": 8.0,
+   "amp": 60,
+   "holds": 1,
+   "osc_holds": 1,
+   "tail_spread": 0,
+   "final": 2085,
+   "expect_hold": true,
+   "pass": true
+  },
+  {
+   "hz": 3.5,
+   "amp": 60,
+   "holds": 0,
+   "osc_holds": 0,
+   "tail_spread": 69,
+   "final": 2085,
+   "expect_hold": false,
+   "pass": true
+  }
+ ],
+ "pico_end": {
+  "blocked": 24,
+  "hold": 0,
+  "n": 5,
+  "joint": 5,
+  "range": 0,
+  "osc": 5,
+  "slew": 391,
+  "drop": 522,
+  "fail": 0
+ },
+ "calibration_after": "matches file",
+ "summary": {
+  "attacks_blocked": null,
+  "attacks_tried": null,
+  "holds_passed": 0,
+  "holds_tried": 0,
+  "holds_ci95": null,
+  "clamps_passed": 0,
+  "clamps_tried": 0,
+  "false_holds_in_sweep": 0,
+  "speed_passed": 10,
+  "speed_tried": 10,
+  "osc_passed": 5,
+  "osc_tried": 5,
+  "osc_false_holds": 0,
+  "osc_controls": 5
+ }
+}

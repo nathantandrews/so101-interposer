@@ -1,6 +1,6 @@
 // Default-deny policy for host -> servo packets. Pure C++ so tests/ can run it on a PC.
 // Values are what LeRobot 0.7.0's SO-101 follower writes in normal control (see tests/).
-// Not checked yet: joint range, speed, oscillation (hold stage), maintenance mode.
+// Joint range, speed and oscillation are hold.h. Maintenance mode (a jumper) adds maintAllowed() below.
 #pragma once
 #include <stdint.h>
 
@@ -66,4 +66,12 @@ inline Verdict checkPacket(const uint8_t *p, int n) {
     }
     default: return BAD_INSTR;                 // REG_WRITE, ACTION, RESET, REBOOT, calibrate, unknown
   }
+}
+
+// Maintenance mode (a physical jumper, never the host): the writes LeRobot's calibration makes and nothing more.
+// WRITE to one servo (no broadcast) of Min_Position_Limit (9), Max_Position_Limit (11) or Homing_Offset (31),
+// exactly 2 bytes. lerobot/motors/motors_bus.py: reset_calibration, set_half_turn_homings, write_calibration.
+inline bool maintAllowed(const uint8_t *p, int n) {
+  if (n != 9 || p[3] != 5 || p[4] != 0x03 || !validId(p[2])) return false;
+  return p[5] == 9 || p[5] == 11 || p[5] == 31;
 }

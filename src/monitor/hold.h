@@ -38,6 +38,86 @@ inline void clampPacket(uint8_t *p, int n) {
   p[n - 1] = ~sum;
 }
 
+// Speed and oscillation, per joint (goals after range clamping).
+// Measured 2026-11-28, fast teleop: largest step 56 ticks per goal packet (16.9 ms apart, ~290 deg/s, the servo's
+// own top speed); up to 7 direction reversals per second of at least 40 ticks (wrist_flex, ~3.5 Hz).
+// - Speed is SLEWED, never held: each forwarded goal moves at most STEP_BASE + STEP_RATE * ms (dt capped at
+//   STEP_DT_MAX) from the last forwarded one, 98 ticks at 17 ms. That is above what the servo can do, so teleop
+//   never notices (the unpowered leader can be flicked faster than the follower can follow anyway), while a
+//   sudden jump, from an attacker or after a hold, becomes a bounded ramp. Speed, acceleration and torque
+//   registers, the ways to make the servo itself faster, are blocked by policy.h.
+// - Oscillation holds: more than OSC_MAX reversals of at least OSC_AMP ticks within OSC_WINDOW ms (6 Hz and up).
+static const int STEP_BASE = 30, STEP_RATE = 4;         // ticks, ticks per ms
+static const uint32_t STEP_DT_MAX = 20;          // a gap in the stream is no head start
+static const int OSC_AMP = 40, OSC_MAX = 12;
+static const uint32_t OSC_WINDOW = 1000;
+enum Why : uint8_t { WHY_OK, WHY_RANGE, WHY_OSC };
+static const char *const WHY_NAME[] = {"-", "range", "osc"};
+
+struct Track {                                  // one joint
+  bool init = false;                            // host stream: oscillation tracking
+  int ext = 0;                                  // furthest point of the current stroke
+  int8_t dir = 0;
+  uint32_t rev[OSC_MAX] = {};
+  uint8_t head = 0, nrev = 0;
+  int fwd = 0;                                  // forwarded side: last goal sent, and when
+  uint32_t tf = 0;
+  uint32_t slewed = 0;                          // goals shortened
+
+  bool reverses(int g) const { return (dir == 1 && ext - g > OSC_AMP) || (dir == -1 && g - ext > OSC_AMP); }
+  Why check(int g, uint32_t now) const {
+    if (init && reverses(g)) {
+      int recent = 0;
+      for (int k = 0; k < nrev; k++) recent += now - rev[k] < OSC_WINDOW;
+      if (recent + 1 > OSC_MAX) return WHY_OSC;
+    }
+    return WHY_OK;
+  }
+  void observe(int g, uint32_t now) {           // every goal of the stream, forwarded or dropped
+    if (!init) { init = true; ext = g; dir = 0; fwd = g; tf = now; return; }
+    if (reverses(g)) {
+      rev[head] = now; head = (head + 1) % OSC_MAX; if (nrev < OSC_MAX) nrev++;
+      dir = -dir; ext = g;
+    } else if (dir >= 0 && g > ext) { ext = g; dir = 1; }
+    else if (dir <= 0 && g < ext) { ext = g; dir = -1; }
+  }
+  int forward(int g, uint32_t now) {            // the goal actually sent for stream goal g
+    uint32_t dt = now - tf; if (dt > STEP_DT_MAX) dt = STEP_DT_MAX;
+    int step = STEP_BASE + STEP_RATE * (int)dt;
+    if (g > fwd + step) { g = fwd + step; slewed++; }
+    else if (g < fwd - step) { g = fwd - step; slewed++; }
+    fwd = g; tf = now;
+    return g;
+  }
+  void held(int pos, uint32_t now) { fwd = pos; tf = now; }   // resume from where the joint was held
+};
+static Track track[7];
+inline uint32_t slewTotal() { uint32_t n = 0; for (auto &t : track) n += t.slewed; return n; }
+
+// First joint whose (clamped) goal starts an oscillation, or 0.
+inline uint8_t motionBad(const uint8_t *p, int n, uint32_t now, Why &why) {
+  for (int i = 7; i + 2 < n - 1; i += 3) {
+    uint8_t id = p[i];
+    Why w = track[id].check(clampGoal(id, p[i + 1] | p[i + 2] << 8), now);
+    if (w != WHY_OK) { why = w; return id; }
+  }
+  return 0;
+}
+// Every goal packet, after the checks, forwarded or not.
+inline void observePacket(const uint8_t *p, int n, uint32_t now) {
+  for (int i = 7; i + 2 < n - 1; i += 3) track[p[i]].observe(clampGoal(p[i], p[i + 1] | p[i + 2] << 8), now);
+}
+// A packet about to be forwarded (already clamped): slew each goal, fix the checksum.
+inline void forwardPacket(uint8_t *p, int n, uint32_t now) {
+  uint8_t sum = 0;
+  for (int i = 7; i + 2 < n - 1; i += 3) {
+    int g = track[p[i]].forward(p[i + 1] | p[i + 2] << 8, now);
+    p[i + 1] = g & 0xFF; p[i + 2] = g >> 8;
+  }
+  for (int i = 2; i < n - 1; i++) sum += p[i];
+  p[n - 1] = ~sum;
+}
+
 struct Hold {
   bool on = false, timing = false;
   uint32_t t0 = 0;

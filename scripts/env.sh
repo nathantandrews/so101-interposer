@@ -15,7 +15,7 @@ need() {
   done
 }
 
-# Prints "monitor", "passthrough" or "none" from the Pico's once-a-second status line.
+# Prints "monitor", "maintenance" (monitor with the GP13 jumper fitted), "passthrough" or "none".
 pico_mode() {
   "$BIN/python" - <<'PY' 2>/dev/null || echo none
 import glob, time, serial
@@ -27,7 +27,7 @@ if p:
     while time.time() < end:
         line = s.readline().decode(errors="replace")
         if line.endswith("\n") and "H->S" in line:
-            mode = "monitor" if "BLOCKED" in line else "passthrough"
+            mode = ("maintenance" if line.startswith("MAINT") else "monitor") if "BLOCKED" in line else "passthrough"
             break
 print(mode)
 PY

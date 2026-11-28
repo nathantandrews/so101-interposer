@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Recalibrate one or both arms. Needs the pass-through firmware: the monitor blocks calibration writes.
+# Recalibrate one or both arms. The monitor blocks calibration writes unless its maintenance jumper
+# (GP13 to GND) is fitted; pass-through firmware works too.
 #   scripts/calibrate.sh follower|leader|both
 # Put every joint at the middle of its travel when asked (wrist_roll: halfway between its two stops).
 set -e; source "$(dirname "$0")/env.sh"
@@ -8,7 +9,7 @@ case "$which" in follower|leader|both) ;; *) echo "usage: $0 follower|leader|bot
 mode=$(pico_mode)
 if [ "$which" != leader ] && [ "$mode" = monitor ]; then
   echo "The Pico runs the MONITOR, which blocks calibration writes."
-  echo "Flash pass-through first:  scripts/flash.sh passthrough"; exit 1
+  echo "Fit the maintenance jumper (GP13 to GND) and run this again; remove it when done."; exit 1
 fi
 stamp=$(date +%Y%m%d-%H%M%S); cal=~/.cache/huggingface/lerobot/calibration
 mkdir -p "$ROOT/results/calibration-before-$stamp"
@@ -23,4 +24,5 @@ if [ "$which" != leader ]; then
 import json; c=json.load(open('$cal/robots/so_follower/my_follower.json'))
 print('  ' + ', '.join(f\"{m} {v['range_min']}..{v['range_max']}\" for m,v in c.items()))"
   echo "Update JOINT (keep wrist_roll inside its physical stops), then: scripts/flash.sh monitor"
+  [ "$(pico_mode)" = maintenance ] && echo "REMOVE THE MAINTENANCE JUMPER (GP13) NOW."
 fi

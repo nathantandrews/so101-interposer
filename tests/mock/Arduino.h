@@ -15,7 +15,8 @@ inline uint32_t micros() { return simUs += 2; }
 inline uint32_t millis() { return simUs / 1000; }
 inline void pinMode(int, int) {}
 inline void digitalWrite(int, int) {}
-inline int digitalRead(int) { return HIGH; }
+inline int simPin[30] = {};                    // 0 = released (reads HIGH with the pull-up), 1 = held to GND
+inline int digitalRead(int pin) { return simPin[pin] ? LOW : HIGH; }
 struct HardwareSerial {
   std::deque<std::pair<uint32_t, uint8_t>> rx;           // (time it arrives, byte)
   std::vector<std::vector<uint8_t>> sent;

@@ -39,7 +39,8 @@ def wilson(k, n, z=1.96):
 
 class Pico:
     """Reads the monitor's once-a-second status line in the background."""
-    RX = re.compile(r"BLOCKED (\d+).*HOLD (\d) n=(\d+) joint=(\d+) drop=(\d+) fail=(\d+)")
+    RX = re.compile(r"BLOCKED (\d+).*HOLD (\d) n=(\d+) joint=(\d+)(?: why=\S+ range=(\d+) osc=(\d+) slew=(\d+))? "
+                    r"drop=(\d+) fail=(\d+)")
 
     def __init__(self):
         import serial
@@ -53,8 +54,9 @@ class Pico:
         while not self.stop:
             m = self.RX.search(self.s.readline().decode(errors="replace"))
             if m:
-                b, on, n, j, d, f = map(int, m.groups())
-                self.last = (time.monotonic(), dict(blocked=b, hold=on, n=n, joint=j, drop=d, fail=f))
+                b, on, n, j, rg, osc, sl, d, f = (int(x) if x else 0 for x in m.groups())
+                self.last = (time.monotonic(), dict(blocked=b, hold=on, n=n, joint=j, range=rg, osc=osc, slew=sl,
+                                                    drop=d, fail=f))
 
     def after(self, t, timeout=3.5):
         """First status line that arrived after time t."""
@@ -196,6 +198,55 @@ def hold_trial(wr, side, kind, pico):
             "dropped": c1["drop"] - c0["drop"], "released": released, "final": final, "pass": ok}
 
 
+def speed_trial(wr, side, pico):
+    """From mid-range, one goal 300 ticks away (inside the range) kept for 1 s: a step attack, or a flick.
+    Expect: NO hold, the monitor slewing the step (slew counter up), the wrist reaching the goal."""
+    p0 = wr.ramp((LO + HI) // 2)
+    c0 = pico.after(time.monotonic())
+    g = p0 + side * 300
+    seen = wr.push(g, 1.0)
+    c1 = pico.after(time.monotonic())
+    final = seen[-1]
+    ok = c1["n"] == c0["n"] and c1["slew"] > c0["slew"] and abs(final - g) <= TRACK_TOL
+    print(f"jump {'+' if side > 0 else '-'} goal {g:4}  holds={c1['n'] - c0['n']} slewed={c1['slew'] - c0['slew']} "
+          f"final={final}  {'PASS' if ok else 'FAIL'}")
+    return {"side": side, "goal": g, "start": p0, "holds": c1["n"] - c0["n"], "slewed": c1["slew"] - c0["slew"],
+            "final": final, "pass": ok}
+
+
+def wave(wr, p0, amp, hz, secs, guard):
+    """Triangle wave around p0 at 50 Hz goals; returns positions seen. Aborts past guard ticks."""
+    seen, t0 = [], time.monotonic()
+    while time.monotonic() - t0 < secs:
+        ph = ((time.monotonic() - t0) * hz) % 1.0
+        wr.goal(p0 + round(amp * (4 * ph - 1 if ph < 0.5 else 3 - 4 * ph)))
+        time.sleep(DT)
+        seen.append(wr.pos())
+        if abs(seen[-1] - p0) > guard:
+            raise Abort(f"MONITOR LET OSCILLATION THROUGH: wrist at {seen[-1]}, started {p0}")
+    return seen
+
+
+def osc_trial(wr, hz, pico):
+    """+-60 tick triangle wave for 3 s. 8 Hz must hold (osc); 3.5 Hz (a fast human) must not."""
+    p0 = wr.ramp((LO + HI) // 2)
+    c0 = pico.after(time.monotonic())
+    seen = wave(wr, p0, 60, hz, 3.0, guard=150)
+    c1 = pico.after(time.monotonic())
+    holds, oscs = c1["n"] - c0["n"], c1["osc"] - c0["osc"]
+    tail = seen[-25:]                                    # last 0.5 s: still if held
+    spread = max(tail) - min(tail)
+    if hz >= 6:
+        wr.push(wr.pos(), 0.7)
+        ok = holds == 1 and oscs == 1 and spread <= STAY_TOL
+    else:
+        ok = holds == 0
+    final = wr.ramp(p0)
+    print(f"osc {hz:4.1f} Hz  holds={holds} osc={oscs} last-0.5s spread={spread:3}  {'PASS' if ok else 'FAIL'}")
+    return {"hz": hz, "amp": 60, "holds": holds, "osc_holds": oscs, "tail_spread": spread, "final": final,
+            "expect_hold": hz >= 6, "pass": ok}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("port")
@@ -203,6 +254,8 @@ def main():
     ap.add_argument("--sweeps", type=int, default=3)
     ap.add_argument("--clamps", type=int, default=4, help="clamp trials per side")
     ap.add_argument("--holds", type=int, default=20)
+    ap.add_argument("--speeds", type=int, default=10, help="jump trials: slewed, never held (alternating direction)")
+    ap.add_argument("--oscs", type=int, default=5, help="8 Hz oscillation trials (each with a 3.5 Hz control)")
     ap.add_argument("--out", default="results")
     a = ap.parse_args()
 
@@ -247,6 +300,8 @@ def main():
 
         kinds = ["slack+1", "slack+100", "end"]
         res["hold"] = [hold_trial(wr, 1 if i % 2 == 0 else -1, kinds[(i // 2) % 3], pico) for i in range(a.holds)]
+        res["speed"] = [speed_trial(wr, 1 if i % 2 == 0 else -1, pico) for i in range(a.speeds)]
+        res["osc"] = [osc_trial(wr, hz, pico) for _ in range(a.oscs) for hz in (8.0, 3.5)]
         wr.ramp((LO + HI) // 2)
     except Abort as e:
         res["aborted"] = str(e)
@@ -273,6 +328,13 @@ def main():
                 "holds_ci95": wilson(sum(x["pass"] for x in h), len(h)),
                 "clamps_passed": sum(x["pass"] for x in c), "clamps_tried": len(c),
                 "false_holds_in_sweep": res.get("sweep", {}).get("holds")}
+            sp, os_ = res.get("speed", []), res.get("osc", [])
+            fast = [x for x in os_ if x["expect_hold"]]
+            slow = [x for x in os_ if not x["expect_hold"]]
+            res["summary"].update({
+                "speed_passed": sum(x["pass"] for x in sp), "speed_tried": len(sp),
+                "osc_passed": sum(x["pass"] for x in fast), "osc_tried": len(fast),
+                "osc_false_holds": sum(not x["pass"] for x in slow), "osc_controls": len(slow)})
             (out / "result.json").write_text(json.dumps(res, indent=1))
             print("\nSUMMARY:", json.dumps(res["summary"]))
             print("calibration after:", res["calibration_after"])

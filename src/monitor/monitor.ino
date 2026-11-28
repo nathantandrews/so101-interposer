@@ -1,10 +1,11 @@
 // SO-101 interposer, stage 3: blocks unauthorized host writes (policy.h) and
-// answers out-of-range goals by holding the arm at its measured position (hold.h). No speed check yet.
+// answers out-of-range or oscillating goals by holding the arm at its measured position, slews jumps (hold.h).
 //
 // Host side  (UART1, hardware): TX1 = GP4 -> U1B input, RX1 = GP5 <- BUS_H via 330R, DIR_H = GP6 -> U1B OE
 // Servo side (UART0, hardware): TX0 = GP0 -> U1A input, RX0 = GP1 <- BUS_S via 330R, DIR_S = GP2 -> U1A OE
 // TRIP  = GP15 -> relay IN (HIGH = relay energized = servo power on)
 // ESTOP = GP14 <- E-stop NO contact (other side to GND), internal pull-up
+// MAINT = GP13 <- maintenance jumper to GND (allows calibration writes only while fitted), internal pull-up
 //
 // Build: arduino-cli compile --fqbn rp2040:rp2040:rpipico --output-dir build/monitor src/monitor
 
@@ -12,7 +13,7 @@
 #include "policy.h"
 #include "hold.h"
 
-const int DIR_H = 6, DIR_S = 2, TRIP = 15, ESTOP = 14;
+const int DIR_H = 6, DIR_S = 2, TRIP = 15, ESTOP = 14, MAINT = 13;
 const uint32_t BAUD = 1000000;
 
 #define HostBus  Serial2                        // UART1: TX = GP4, RX = GP5
@@ -71,7 +72,10 @@ void sendOn(HardwareSerial &port, int dir, const uint8_t *p, int len, int &echo,
 Hold hold;
 bool needHold = false;                          // a hold was entered but not every joint has been handled
 uint8_t handled = 0, lastJoint = 0;             // bit id = joint held, or limp and left alone
+uint8_t lastWhy = WHY_OK;                       // why the last unsafe goal was unsafe (hold.h Why)
+uint32_t whyCount[3];                           // holds entered, by reason
 uint32_t holdFail = 0, goalDrop = 0;
+uint32_t maintWrites = 0;                       // calibration writes let through by the jumper
 
 const uint8_t H_ADDR = 40, H_LEN = 18;          // Torque_Enable (40) .. Present_Position (56-57)
 bool capturing = false;                         // true while collecting replies to our own read
@@ -134,6 +138,7 @@ void holdHere() {
       int g = where[id];                        // stay put, even outside JOINT: never move to get back in
       wr[n++] = id; wr[n++] = g & 0xFF; wr[n++] = g >> 8;
       move |= 1 << id;
+      track[id].held(g, millis());              // after release it ramps from here, not jumps
     }
     if (move) { wr[3] = n - 3; sendServo(wr, n + 1); }
     handled |= limp | move;
@@ -146,6 +151,7 @@ void setup() {
   pinMode(DIR_H, OUTPUT); digitalWrite(DIR_H, LOW);
   pinMode(DIR_S, OUTPUT); digitalWrite(DIR_S, LOW);
   pinMode(ESTOP, INPUT_PULLUP);
+  pinMode(MAINT, INPUT_PULLUP);
   pinMode(TRIP, OUTPUT); digitalWrite(TRIP, HIGH);   // energize relay = servo power on
 
   HostBus.setTX(4); HostBus.setRX(5); HostBus.setFIFOSize(1024); HostBus.begin(BAUD);     // host side
@@ -155,6 +161,7 @@ void setup() {
 
 void loop() {
   bool estop = digitalRead(ESTOP) == LOW;       // NO contact closes to GND when pressed
+  bool maint = digitalRead(MAINT) == LOW;       // read every pass: pulling the jumper ends it at once
   digitalWrite(TRIP, estop ? LOW : HIGH);
 
   while (HostBus.available()) {                 // host -> servos
@@ -163,12 +170,17 @@ void loop() {
     fromHost.push(b);
     while (fromHost.next()) {
       Verdict v = checkPacket(fromHost.buf, fromHost.need);
+      if (v != ALLOW && maint && maintAllowed(fromHost.buf, fromHost.need)) { v = ALLOW; maintWrites++; }
       const bool isGoal = v == ALLOW && fromHost.buf[4] == 0x83;
       if (isGoal) {
+        const uint32_t now = millis();
+        Why why = WHY_RANGE;
         uint8_t j = unsafeJoint(fromHost.buf, fromHost.need);
+        if (!j) j = motionBad(fromHost.buf, fromHost.need, now, why);
+        observePacket(fromHost.buf, fromHost.need, now);
         bool was = hold.on;
-        if (j) lastJoint = j;
-        if (!hold.goal(j == 0, millis())) {
+        if (j) { lastJoint = j; lastWhy = why; if (!was) whyCount[why]++; }
+        if (!hold.goal(j == 0, now)) {
           goalDrop++;
           if (!was) { handled = 0; needHold = true; }
           if (needHold) holdHere();             // also retries joints that did not answer
@@ -176,6 +188,7 @@ void loop() {
           continue;
         }
         clampPacket(fromHost.buf, fromHost.need);
+        forwardPacket(fromHost.buf, fromHost.need, now);
       }
       if (v == ALLOW) {
         sendOn(ServoBus, DIR_S, fromHost.buf, fromHost.need, echoS, tS);
@@ -192,8 +205,9 @@ void loop() {
   if (millis() - lastPrint > 1000) {
     lastPrint = millis();
     if (Serial.availableForWrite() >= 230)      // never let an unread USB port stall the bus
-      Serial.printf("H->S %lu  S->H %lu  badH %lu  badS %lu  estop=%d  BLOCKED %lu last=%s id=%u ins=0x%02X addr=%u  HOLD %d n=%lu joint=%u drop=%lu fail=%lu\n",
-                    pktHS, pktSH, fromHost.bad, fromServo.bad, estop, blocked, VERDICT_NAME[lastV], lastId, lastIns, lastAddr,
-                    hold.on, hold.count, lastJoint, goalDrop, holdFail);
+      Serial.printf("%sH->S %lu  S->H %lu  badH %lu  badS %lu  estop=%d  BLOCKED %lu last=%s id=%u ins=0x%02X addr=%u  HOLD %d n=%lu joint=%u why=%s range=%lu osc=%lu slew=%lu drop=%lu fail=%lu maintw=%lu\n",
+                    maint ? "MAINT " : "", pktHS, pktSH, fromHost.bad, fromServo.bad, estop, blocked, VERDICT_NAME[lastV], lastId, lastIns, lastAddr,
+                    hold.on, hold.count, lastJoint, WHY_NAME[lastWhy], whyCount[WHY_RANGE], whyCount[WHY_OSC],
+                    slewTotal(), goalDrop, holdFail, maintWrites);
   }
 }
