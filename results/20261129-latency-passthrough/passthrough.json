@@ -1,0 +1,89 @@
+{
+ "capture_s": 8.0,
+ "host_line": "D2",
+ "servo_line": "D1",
+ "host_to_servo": {
+  "delay": {
+   "n": 980,
+   "median_us": 143.5,
+   "p99_us": 151.0,
+   "max_us": 154.8,
+   "min_us": 85.1
+  },
+  "turnaround": {
+   "n": 980,
+   "median_us": 8.9,
+   "p99_us": 59.7,
+   "max_us": 75.3,
+   "min_us": 5.6
+  },
+  "packet_time": {
+   "n": 980,
+   "median_us": 81.6,
+   "p99_us": 139.4,
+   "max_us": 141.1,
+   "min_us": 79.5
+  },
+  "turnaround_by_type": {
+   "0x02 len8": {
+    "n": 492,
+    "median_us": 9.1,
+    "p99_us": 62.2,
+    "max_us": 75.3,
+    "min_us": 5.6
+   },
+   "0x82 len14": {
+    "n": 488,
+    "median_us": 8.8,
+    "p99_us": 11.8,
+    "max_us": 14.1,
+    "min_us": 5.8
+   }
+  }
+ },
+ "servo_to_host": {
+  "delay": {
+   "n": 3420,
+   "median_us": 126.4,
+   "p99_us": 187.2,
+   "max_us": 194.8,
+   "min_us": 82.8
+  },
+  "turnaround": {
+   "n": 3420,
+   "median_us": 46.8,
+   "p99_us": 107.5,
+   "max_us": 115.1,
+   "min_us": 5.6
+  },
+  "packet_time": {
+   "n": 3420,
+   "median_us": 79.7,
+   "p99_us": 79.8,
+   "max_us": 79.8,
+   "min_us": 69.7
+  },
+  "turnaround_by_type": {
+   "reply len7": {
+    "n": 12,
+    "median_us": 43.0,
+    "p99_us": 73.6,
+    "max_us": 73.8,
+    "min_us": 13.1
+   },
+   "reply len8": {
+    "n": 3408,
+    "median_us": 46.8,
+    "p99_us": 107.5,
+    "max_us": 115.1,
+    "min_us": 5.6
+   }
+  }
+ },
+ "holds": [],
+ "release_wait_episodes": 0,
+ "to_hold_read": [],
+ "to_hold_write": [],
+ "goals_clamped": 0,
+ "unmatched_nongoal_host_packets": 0
+}
