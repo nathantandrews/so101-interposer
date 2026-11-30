@@ -1,0 +1,103 @@
+Pico before: H->S 5456  S->H 15771  badH 0  badS 0  estop=0  BLOCKED 24 last=write id=6 ins=0x03 addr=48  HOLD 0 n=0 joint=0 why=- range=0 osc=0 slew=44 drop=0 fail=0 maintw=0
+INFO 2026-11-28 14:41:58 t_record.py:401 {'dataset': {'depth_encoder': {'crf': 30,
+                               'depth_max': 10.0,
+                               'depth_min': 0.01,
+                               'extra_options': {'x265-params': 'lossless=1'},
+                               'fast_decode': 0,
+                               'g': 2,
+                               'pix_fmt': 'gray12le',
+                               'preset': None,
+                               'shift': 3.5,
+                               'use_log': True,
+                               'vcodec': 'hevc',
+                               'video_backend': 'pyav'},
+             'encoder_queue_maxsize': 30,
+             'encoder_threads': None,
+             'episode_time_s': 20,
+             'fps': 30,
+             'no_stamp': True,
+             'num_episodes': 50,
+             'num_image_writer_processes': 0,
+             'num_image_writer_threads_per_camera': 4,
+             'private': True,
+             'push_to_hub': True,
+             'repo_id': 'nathantandrews/so101_paperball',
+             'reset_time_s': 10,
+             'rgb_encoder': {'crf': 30,
+                             'extra_options': {},
+                             'fast_decode': 0,
+                             'g': 2,
+                             'pix_fmt': 'yuv420p',
+                             'preset': 12,
+                             'vcodec': 'libsvtav1',
+                             'video_backend': 'pyav'},
+             'root': None,
+             'single_task': 'Pick up the paper ball and drop it into the box',
+             'streaming_encoding': False,
+             'tags': None,
+             'video': True,
+             'video_encoding_batch_size': 1},
+ 'display_compressed_images': False,
+ 'display_data': False,
+ 'display_ip': None,
+ 'display_mode': 'rerun',
+ 'display_port': None,
+ 'play_sounds': True,
+ 'resume': False,
+ 'robot': {'calibration_dir': None,
+           'cameras': {'front': {'backend': <Cv2Backends.ANY: 0>,
+                                 'color_mode': <ColorMode.RGB: 'rgb'>,
+                                 'fourcc': 'MJPG',
+                                 'fps': 30,
+                                 'height': 480,
+                                 'index_or_path': PosixPath('/dev/video2'),
+                                 'rotation': <Cv2Rotation.NO_ROTATION: 0>,
+                                 'warmup_s': 1,
+                                 'width': 640}},
+           'disable_torque_on_disconnect': True,
+           'id': 'my_follower',
+           'max_relative_target': None,
+           'num_read_retries': 2,
+           'port': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B90103276-if00',
+           'position_d_coefficient': 32,
+           'position_i_coefficient': 0,
+           'position_p_coefficient': 16,
+           'use_degrees': True},
+ 'teleop': {'calibration_dir': None,
+            'id': 'my_leader',
+            'num_read_retries': 2,
+            'port': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B7A001234-if00',
+            'use_degrees': True}}
+INFO 2026-11-28 14:41:58 so_leader.py:95 my_leader SOLeader connected.
+INFO 2026-11-28 14:42:00 a_opencv.py:198 OpenCVCamera(/dev/video2) connected.
+INFO 2026-11-28 14:42:00 follower.py:128 my_follower SOFollower connected.
+INFO 2026-11-28 14:42:00 rd_input.py:388 Using terminal keyboard input — keep this terminal focused (Right/Left/Esc, or n=next, r=re-record, q=quit).
+INFO 2026-11-28 14:42:00 t_record.py:504 Streaming encoding is disabled. If you have capable hardware, consider enabling it for way faster episode saving. --dataset.streaming_encoding=true --dataset.encoder_threads=2 # --dataset.rgb_encoder.vcodec=auto. More info in the documentation: https://huggingface.co/docs/lerobot/streaming_video_encoding
+INFO 2026-11-28 14:42:00 ls/utils.py:151 Recording episode 0
+WARNING 2026-11-28 14:42:00 ls/utils.py:147 Text-to-speech command failed: ['spd-say', 'Recording episode 0'] | Error: [Errno 2] No such file or directory: 'spd-say'
+INFO 2026-11-28 14:42:20 ls/utils.py:151 Reset the environment
+WARNING 2026-11-28 14:42:20 ls/utils.py:147 Text-to-speech command failed: ['spd-say', 'Reset the environment'] | Error: [Errno 2] No such file or directory: 'spd-say'
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 192/597 [00:00<00:00, 1880.43 examples/s]Map:  64%|██████▍   | 383/597 [00:00<00:00, 1892.71 examples/s]Map:  96%|█████████▋| 575/597 [00:00<00:00, 1899.94 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1840.05 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+INFO 2026-11-28 14:42:41 ls/utils.py:151 Recording episode 1
+WARNING 2026-11-28 14:42:41 ls/utils.py:147 Text-to-speech command failed: ['spd-say', 'Recording episode 1'] | Error: [Errno 2] No such file or directory: 'spd-say'
+INFO 2026-11-28 14:42:41 le_timer.py:570 Cadence (episode 0): 29.83 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.6 ms)

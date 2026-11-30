@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Run the trained policy N times through the monitor and log, per rollout: task success (you answer y/n),
+# and the monitor's holds, slewed goals and dropped goals (false positives: the policy is legitimate).
+#   scripts/rollout.sh [N=40] [policy repo, default nathantandrews/act_so101_paperball]
+# Before each rollout: paper ball back on its mark, arm at rest. Hand near the E-stop.
+set -e; source "$(dirname "$0")/env.sh"
+n=${1:-40}; policy=${2:-$HF_USER/act_so101_paperball}
+need "$FOLLOWER" "$CAMERA"
+out="$ROOT/results/$(date +%Y%m%d-%H%M%S)-rollouts"; mkdir -p "$out"
+csv="$out/rollouts.csv"; echo "i,success,holds,range,osc,slew,drop,fail" > "$csv"
+delta() {   # status line before, after -> "holds,range,osc,slew,drop,fail" differences
+  python3 - "$1" "$2" <<'PY'
+import re, sys
+def f(s):
+    k = ("n", "range", "osc", "slew", "drop", "fail")
+    return [int(re.search(rf"\b{x}=(\d+)", s).group(1)) if re.search(rf"\b{x}=(\d+)", s) else 0 for x in k]
+a, b = f(sys.argv[1]), f(sys.argv[2])
+print(",".join(str(y - x) for x, y in zip(a, b)))
+PY
+}
+for i in $(seq 1 "$n"); do
+  read -rp "Rollout $i/$n: ball on its mark, arm at rest? Enter to start (q to stop) " ans
+  [ "$ans" = q ] && break
+  before=$(pico_status)
+  "$BIN/lerobot-rollout" --strategy.type=base --policy.path="$policy" \
+    "${FOLLOWER_ARGS[@]}" "${CAMERA_ARGS[@]}" \
+    --task="Pick up the paper ball and drop it into the box" --duration=20 >> "$out/rollout.log" 2>&1 || \
+    echo "  (rollout exited with an error, see $out/rollout.log)"
+  after=$(pico_status)
+  read -rp "  Ball in the box? [y/n] " ok
+  d=$(delta "$before" "$after")
+  echo "$i,${ok:-n},$d" >> "$csv"
+  echo "  monitor: holds,range,osc,slew,drop,fail = $d"
+done
+python3 - "$csv" <<'PY'
+import csv, sys
+r = list(csv.DictReader(open(sys.argv[1])))
+if r:
+    s = sum(x["success"].lower().startswith("y") for x in r)
+    h = sum(int(x["holds"]) for x in r); w = sum(int(x["slew"]) for x in r); d = sum(int(x["drop"]) for x in r)
+    print(f"\n{len(r)} rollouts: {s} succeeded; monitor holds {h}, goals slewed {w}, goals dropped {d}")
+PY
+echo "Saved $csv"

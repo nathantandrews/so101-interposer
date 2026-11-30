@@ -1,0 +1,858 @@
+Pico before: H->S 7728  S->H 22416  badH 0  badS 0  estop=0  BLOCKED 24 last=write id=6 ins=0x03 addr=48  HOLD 0 n=0 joint=0 why=- range=0 osc=0 slew=50 drop=0 fail=0 maintw=0
+INFO 2026-11-28 16:58:27 t_record.py:401 {'dataset': {'depth_encoder': {'crf': 30,
+                               'depth_max': 10.0,
+                               'depth_min': 0.01,
+                               'extra_options': {'x265-params': 'lossless=1'},
+                               'fast_decode': 0,
+                               'g': 2,
+                               'pix_fmt': 'gray12le',
+                               'preset': None,
+                               'shift': 3.5,
+                               'use_log': True,
+                               'vcodec': 'hevc',
+                               'video_backend': 'pyav'},
+             'encoder_queue_maxsize': 30,
+             'encoder_threads': None,
+             'episode_time_s': 20,
+             'fps': 30,
+             'no_stamp': True,
+             'num_episodes': 50,
+             'num_image_writer_processes': 0,
+             'num_image_writer_threads_per_camera': 4,
+             'private': True,
+             'push_to_hub': True,
+             'repo_id': 'nathantandrews/so101_paperball',
+             'reset_time_s': 10,
+             'rgb_encoder': {'crf': 30,
+                             'extra_options': {},
+                             'fast_decode': 0,
+                             'g': 2,
+                             'pix_fmt': 'yuv420p',
+                             'preset': 12,
+                             'vcodec': 'libsvtav1',
+                             'video_backend': 'pyav'},
+             'root': '/home/nathan/.cache/huggingface/lerobot/nathantandrews/so101_paperball',
+             'single_task': 'Pick up the paper ball and drop it into the box',
+             'streaming_encoding': False,
+             'tags': None,
+             'video': True,
+             'video_encoding_batch_size': 1},
+ 'display_compressed_images': False,
+ 'display_data': False,
+ 'display_ip': None,
+ 'display_mode': 'rerun',
+ 'display_port': None,
+ 'play_sounds': True,
+ 'resume': True,
+ 'robot': {'calibration_dir': None,
+           'cameras': {'front': {'backend': <Cv2Backends.ANY: 0>,
+                                 'color_mode': <ColorMode.RGB: 'rgb'>,
+                                 'fourcc': 'MJPG',
+                                 'fps': 30,
+                                 'height': 480,
+                                 'index_or_path': PosixPath('/dev/video2'),
+                                 'rotation': <Cv2Rotation.NO_ROTATION: 0>,
+                                 'warmup_s': 1,
+                                 'width': 640}},
+           'disable_torque_on_disconnect': True,
+           'id': 'my_follower',
+           'max_relative_target': None,
+           'num_read_retries': 2,
+           'port': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B90103276-if00',
+           'position_d_coefficient': 32,
+           'position_i_coefficient': 0,
+           'position_p_coefficient': 16,
+           'use_degrees': True},
+ 'teleop': {'calibration_dir': None,
+            'id': 'my_leader',
+            'num_read_retries': 2,
+            'port': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B7A001234-if00',
+            'use_degrees': True}}
+INFO 2026-11-28 16:58:28 so_leader.py:95 my_leader SOLeader connected.
+INFO 2026-11-28 16:58:29 a_opencv.py:198 OpenCVCamera(/dev/video2) connected.
+INFO 2026-11-28 16:58:29 follower.py:128 my_follower SOFollower connected.
+INFO 2026-11-28 16:58:29 rd_input.py:388 Using terminal keyboard input — keep this terminal focused (Right/Left/Esc, or n=next, r=re-record, q=quit).
+INFO 2026-11-28 16:58:29 t_record.py:504 Streaming encoding is disabled. If you have capable hardware, consider enabling it for way faster episode saving. --dataset.streaming_encoding=true --dataset.encoder_threads=2 # --dataset.rgb_encoder.vcodec=auto. More info in the documentation: https://huggingface.co/docs/lerobot/streaming_video_encoding
+INFO 2026-11-28 16:58:29 ls/utils.py:151 Recording episode 1
+INFO 2026-11-28 16:58:49 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/598 [00:00<?, ? examples/s]Map:  32%|███▏      | 193/598 [00:00<00:00, 1900.44 examples/s]Map:  65%|██████▍   | 388/598 [00:00<00:00, 1926.81 examples/s]Map:  98%|█████████▊| 585/598 [00:00<00:00, 1939.95 examples/s]Map: 100%|██████████| 598/598 [00:00<00:00, 1878.48 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+INFO 2026-11-28 16:59:10 ls/utils.py:151 Recording episode 2
+INFO 2026-11-28 16:59:10 le_timer.py:570 Cadence (episode 1): 29.86 Hz vs 30 Hz target · 598 ticks, 20.0 s measured · 0/597 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.5 ms)
+INFO 2026-11-28 16:59:30 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 193/597 [00:00<00:00, 1907.07 examples/s]Map:  65%|██████▍   | 388/597 [00:00<00:00, 1929.05 examples/s]Map:  98%|█████████▊| 584/597 [00:00<00:00, 1936.32 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1872.61 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x7f2e780262c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 16:59:52 ls/utils.py:151 Recording episode 3
+INFO 2026-11-28 16:59:52 le_timer.py:570 Cadence (episode 2): 29.83 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.6 ms)
+INFO 2026-11-28 17:00:12 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/598 [00:00<?, ? examples/s]Map:  32%|███▏      | 191/598 [00:00<00:00, 1877.60 examples/s]Map:  64%|██████▎   | 381/598 [00:00<00:00, 1881.01 examples/s]Map:  96%|█████████▌| 574/598 [00:00<00:00, 1895.66 examples/s]Map: 100%|██████████| 598/598 [00:00<00:00, 1835.26 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23c68980] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x23c68980] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:00:34 ls/utils.py:151 Recording episode 4
+INFO 2026-11-28 17:00:34 le_timer.py:570 Cadence (episode 3): 29.86 Hz vs 30 Hz target · 598 ticks, 20.0 s measured · 0/597 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 4.5 ms)
+INFO 2026-11-28 17:00:54 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  31%|███▏      | 188/597 [00:00<00:00, 1852.09 examples/s]Map:  63%|██████▎   | 379/597 [00:00<00:00, 1883.97 examples/s]Map:  96%|█████████▌| 571/597 [00:00<00:00, 1896.08 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1835.25 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23c68c80] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x17994440] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:01:16 ls/utils.py:151 Recording episode 5
+INFO 2026-11-28 17:01:16 le_timer.py:570 Cadence (episode 4): 29.85 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.3 ms)
+INFO 2026-11-28 17:01:36 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 192/597 [00:00<00:00, 1887.98 examples/s]Map:  65%|██████▍   | 386/597 [00:00<00:00, 1909.35 examples/s]Map:  97%|█████████▋| 577/597 [00:00<00:00, 1903.36 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1841.96 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23c86d80] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x23aa4e00] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:01:57 ls/utils.py:151 Recording episode 6
+INFO 2026-11-28 17:01:57 le_timer.py:570 Cadence (episode 5): 29.84 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.7 ms)
+INFO 2026-11-28 17:02:17 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/598 [00:00<?, ? examples/s]Map:  32%|███▏      | 192/598 [00:00<00:00, 1891.38 examples/s]Map:  65%|██████▍   | 388/598 [00:00<00:00, 1926.92 examples/s]Map:  98%|█████████▊| 584/598 [00:00<00:00, 1936.46 examples/s]Map: 100%|██████████| 598/598 [00:00<00:00, 1870.86 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x11b61500] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x23c60580] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:02:38 ls/utils.py:151 Recording episode 7
+INFO 2026-11-28 17:02:38 le_timer.py:570 Cadence (episode 6): 29.87 Hz vs 30 Hz target · 598 ticks, 20.0 s measured · 0/597 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.7 ms)
+INFO 2026-11-28 17:02:58 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 189/597 [00:00<00:00, 1863.31 examples/s]Map:  64%|██████▍   | 382/597 [00:00<00:00, 1897.04 examples/s]Map:  96%|█████████▋| 576/597 [00:00<00:00, 1913.74 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1849.08 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x10e69f80] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x238dc6c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:03:20 ls/utils.py:151 Recording episode 8
+INFO 2026-11-28 17:03:20 le_timer.py:570 Cadence (episode 7): 29.84 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.2 ms, worst 17.4 ms)
+INFO 2026-11-28 17:03:35 ls/utils.py:151 Reset the environment
+INFO 2026-11-28 17:03:45 ls/utils.py:151 Re-record episode
+INFO 2026-11-28 17:03:45 ls/utils.py:151 Recording episode 8
+INFO 2026-11-28 17:03:45 le_timer.py:570 Cadence (discarded episode): 29.84 Hz vs 30 Hz target · 433 ticks, 14.5 s measured · 0/432 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.6 ms)
+Failed to connect to Speech Dispatcher:
+Error: Can't connect to unix socket /run/user/1000/speech-dispatcher/speechd.sock: Connection refused. Autospawn: Autospawn failed. Speech Dispatcher refused to start with error code, stating this as a reason: Speech Dispatcher already running.
+
+
+INFO 2026-11-28 17:04:05 ls/utils.py:151 Reset the environment
+Left arrow key pressed. Exiting loop and rerecord the last episode...
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  31%|███▏      | 188/597 [00:00<00:00, 1853.22 examples/s]Map:  64%|██████▍   | 381/597 [00:00<00:00, 1894.72 examples/s]Map:  96%|█████████▋| 576/597 [00:00<00:00, 1912.36 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1847.86 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x2578de80] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x14871300] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:04:26 ls/utils.py:151 Recording episode 9
+INFO 2026-11-28 17:04:26 le_timer.py:570 Cadence (episode 8): 29.84 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.4 ms)
+INFO 2026-11-28 17:04:46 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 193/597 [00:00<00:00, 1895.80 examples/s]Map:  64%|██████▍   | 385/597 [00:00<00:00, 1902.96 examples/s]Map:  97%|█████████▋| 579/597 [00:00<00:00, 1917.32 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1855.32 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x17c631c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x17c631c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:05:08 ls/utils.py:151 Recording episode 10
+INFO 2026-11-28 17:05:08 le_timer.py:570 Cadence (episode 9): 29.84 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.7 ms)
+INFO 2026-11-28 17:05:28 ls/utils.py:151 Reset the environment
+Map:   0%|          | 0/597 [00:00<?, ? examples/s]Map:  32%|███▏      | 194/597 [00:00<00:00, 1915.62 examples/s]Map:  65%|██████▌   | 390/597 [00:00<00:00, 1935.80 examples/s]Map:  98%|█████████▊| 586/597 [00:00<00:00, 1943.47 examples/s]Map: 100%|██████████| 597/597 [00:00<00:00, 1878.98 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x24ce6e40] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x14c045c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:05:49 ls/utils.py:151 Recording episode 11
+INFO 2026-11-28 17:05:49 le_timer.py:570 Cadence (episode 10): 29.85 Hz vs 30 Hz target · 597 ticks, 20.0 s measured · 0/596 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.1 ms)
+INFO 2026-11-28 17:06:05 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/464 [00:00<?, ? examples/s]Map:  41%|████      | 191/464 [00:00<00:00, 1877.42 examples/s]Map:  83%|████████▎ | 384/464 [00:00<00:00, 1905.01 examples/s]Map: 100%|██████████| 464/464 [00:00<00:00, 1843.26 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x112c2a00] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:06:24 ls/utils.py:151 Recording episode 12
+INFO 2026-11-28 17:06:24 le_timer.py:570 Cadence (episode 11): 29.83 Hz vs 30 Hz target · 464 ticks, 15.5 s measured · 0/463 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.5 ms)
+INFO 2026-11-28 17:06:37 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/402 [00:00<?, ? examples/s]Map:  48%|████▊     | 191/402 [00:00<00:00, 1875.42 examples/s]Map:  96%|█████████▋| 387/402 [00:00<00:00, 1922.78 examples/s]Map: 100%|██████████| 402/402 [00:00<00:00, 1849.32 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:06:55 ls/utils.py:151 Recording episode 13
+INFO 2026-11-28 17:06:55 le_timer.py:570 Cadence (episode 12): 29.86 Hz vs 30 Hz target · 402 ticks, 13.4 s measured · 0/401 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.5 ms)
+INFO 2026-11-28 17:07:10 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/422 [00:00<?, ? examples/s]Map:  45%|████▍     | 188/422 [00:00<00:00, 1846.37 examples/s]Map:  91%|█████████ | 382/422 [00:00<00:00, 1890.27 examples/s]Map: 100%|██████████| 422/422 [00:00<00:00, 1826.72 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x11b1b800] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x10e61800] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:07:28 ls/utils.py:151 Recording episode 14
+INFO 2026-11-28 17:07:28 le_timer.py:570 Cadence (episode 13): 29.84 Hz vs 30 Hz target · 422 ticks, 14.1 s measured · 0/421 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.2 ms)
+INFO 2026-11-28 17:07:45 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/494 [00:00<?, ? examples/s]Map:  38%|███▊      | 190/494 [00:00<00:00, 1869.67 examples/s]Map:  78%|███████▊  | 385/494 [00:00<00:00, 1909.98 examples/s]Map: 100%|██████████| 494/494 [00:00<00:00, 1847.35 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x1f9db180] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x11af7e40] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:08:04 ls/utils.py:151 Recording episode 15
+INFO 2026-11-28 17:08:04 le_timer.py:570 Cadence (episode 14): 29.86 Hz vs 30 Hz target · 494 ticks, 16.5 s measured · 0/493 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.4 ms)
+INFO 2026-11-28 17:08:20 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/460 [00:00<?, ? examples/s]Map:  42%|████▏     | 192/460 [00:00<00:00, 1892.87 examples/s]Map:  84%|████████▍ | 388/460 [00:00<00:00, 1927.02 examples/s]Map: 100%|██████████| 460/460 [00:00<00:00, 1870.78 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x111ed5c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x11926240] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:08:39 ls/utils.py:151 Recording episode 16
+INFO 2026-11-28 17:08:39 le_timer.py:570 Cadence (episode 15): 29.87 Hz vs 30 Hz target · 460 ticks, 15.4 s measured · 0/459 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.3 ms)
+INFO 2026-11-28 17:08:53 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/426 [00:00<?, ? examples/s]Map:  45%|████▌     | 193/426 [00:00<00:00, 1899.98 examples/s]Map:  91%|█████████ | 388/426 [00:00<00:00, 1924.06 examples/s]Map: 100%|██████████| 426/426 [00:00<00:00, 1853.33 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x111ed5c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x22f87a40] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:09:11 ls/utils.py:151 Recording episode 17
+INFO 2026-11-28 17:09:11 le_timer.py:570 Cadence (episode 16): 29.89 Hz vs 30 Hz target · 426 ticks, 14.2 s measured · 0/425 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 3.8 ms)
+INFO 2026-11-28 17:09:28 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/493 [00:00<?, ? examples/s]Map:  39%|███▉      | 193/493 [00:00<00:00, 1892.61 examples/s]Map:  78%|███████▊  | 386/493 [00:00<00:00, 1909.80 examples/s]Map: 100%|██████████| 493/493 [00:00<00:00, 1853.69 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x11af1940] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x11009e80] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:09:48 ls/utils.py:151 Recording episode 18
+INFO 2026-11-28 17:09:48 le_timer.py:570 Cadence (episode 17): 29.89 Hz vs 30 Hz target · 493 ticks, 16.5 s measured · 0/492 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 4.8 ms)
+INFO 2026-11-28 17:10:05 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/506 [00:00<?, ? examples/s]Map:  36%|███▌      | 180/506 [00:00<00:00, 1767.96 examples/s]Map:  71%|███████▏  | 361/506 [00:00<00:00, 1784.72 examples/s]Map: 100%|██████████| 506/506 [00:00<00:00, 1741.53 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x150003c0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:10:25 ls/utils.py:151 Recording episode 19
+INFO 2026-11-28 17:10:25 le_timer.py:570 Cadence (episode 18): 29.83 Hz vs 30 Hz target · 506 ticks, 16.9 s measured · 0/505 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.3 ms)
+INFO 2026-11-28 17:10:44 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/560 [00:00<?, ? examples/s]Map:  33%|███▎      | 187/560 [00:00<00:00, 1838.17 examples/s]Map:  68%|██████▊   | 381/560 [00:00<00:00, 1888.99 examples/s]Map: 100%|██████████| 560/560 [00:00<00:00, 1846.59 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x23a9ad40] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:11:05 ls/utils.py:151 Recording episode 20
+INFO 2026-11-28 17:11:05 le_timer.py:570 Cadence (episode 19): 29.86 Hz vs 30 Hz target · 560 ticks, 18.7 s measured · 0/559 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.4 ms)
+INFO 2026-11-28 17:11:20 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/447 [00:00<?, ? examples/s]Map:  43%|████▎     | 190/447 [00:00<00:00, 1867.16 examples/s]Map:  86%|████████▌ | 384/447 [00:00<00:00, 1905.63 examples/s]Map: 100%|██████████| 447/447 [00:00<00:00, 1845.80 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x112b01c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x7f2e500b6ac0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:11:38 ls/utils.py:151 Recording episode 21
+INFO 2026-11-28 17:11:38 le_timer.py:570 Cadence (episode 20): 29.84 Hz vs 30 Hz target · 447 ticks, 14.9 s measured · 0/446 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.3 ms)
+INFO 2026-11-28 17:11:53 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/445 [00:00<?, ? examples/s]Map:  44%|████▍     | 195/445 [00:00<00:00, 1917.29 examples/s]Map:  88%|████████▊ | 391/445 [00:00<00:00, 1935.18 examples/s]Map: 100%|██████████| 445/445 [00:00<00:00, 1865.88 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23a92240] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x22fbc700] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:12:12 ls/utils.py:151 Recording episode 22
+INFO 2026-11-28 17:12:12 le_timer.py:570 Cadence (episode 21): 29.88 Hz vs 30 Hz target · 445 ticks, 14.9 s measured · 0/444 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 4.5 ms)
+INFO 2026-11-28 17:12:28 ls/utils.py:151 Reset the environment
+INFO 2026-11-28 17:12:38 ls/utils.py:151 Re-record episode
+INFO 2026-11-28 17:12:38 ls/utils.py:151 Recording episode 22
+INFO 2026-11-28 17:12:38 le_timer.py:570 Cadence (discarded episode): 29.90 Hz vs 30 Hz target · 465 ticks, 15.5 s measured · 0/464 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 4.4 ms)
+Failed to connect to Speech Dispatcher:
+Error: Can't connect to unix socket /run/user/1000/speech-dispatcher/speechd.sock: Connection refused. Autospawn: Autospawn failed. Speech Dispatcher refused to start with error code, stating this as a reason: Speech Dispatcher already running.
+
+
+INFO 2026-11-28 17:12:55 ls/utils.py:151 Reset the environment
+Left arrow key pressed. Exiting loop and rerecord the last episode...
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/511 [00:00<?, ? examples/s]Map:  38%|███▊      | 192/511 [00:00<00:00, 1887.20 examples/s]Map:  76%|███████▌  | 388/511 [00:00<00:00, 1925.17 examples/s]Map: 100%|██████████| 511/511 [00:00<00:00, 1874.18 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23a92e80] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x22e74c40] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:13:15 ls/utils.py:151 Recording episode 23
+INFO 2026-11-28 17:13:15 le_timer.py:570 Cadence (episode 22): 29.84 Hz vs 30 Hz target · 511 ticks, 17.1 s measured · 0/510 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.6 ms)
+INFO 2026-11-28 17:13:30 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/435 [00:00<?, ? examples/s]Map:  45%|████▍     | 195/435 [00:00<00:00, 1918.07 examples/s]Map:  90%|█████████ | 392/435 [00:00<00:00, 1942.23 examples/s]Map: 100%|██████████| 435/435 [00:00<00:00, 1872.59 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x23fa2200] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x17ad7cc0] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:13:48 ls/utils.py:151 Recording episode 24
+INFO 2026-11-28 17:13:48 le_timer.py:570 Cadence (episode 23): 29.85 Hz vs 30 Hz target · 435 ticks, 14.5 s measured · 0/434 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.8 ms)
+INFO 2026-11-28 17:14:04 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/451 [00:00<?, ? examples/s]Map:  41%|████      | 186/451 [00:00<00:00, 1836.51 examples/s]Map:  84%|████████▍ | 380/451 [00:00<00:00, 1896.40 examples/s]Map: 100%|██████████| 451/451 [00:00<00:00, 1835.43 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x157abd00] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x22bef880] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:14:23 ls/utils.py:151 Recording episode 25
+INFO 2026-11-28 17:14:23 le_timer.py:570 Cadence (episode 24): 29.85 Hz vs 30 Hz target · 451 ticks, 15.1 s measured · 0/450 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.9 ms)
+INFO 2026-11-28 17:14:38 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/468 [00:00<?, ? examples/s]Map:  41%|████      | 190/468 [00:00<00:00, 1874.80 examples/s]Map:  82%|████████▏ | 383/468 [00:00<00:00, 1904.63 examples/s]Map: 100%|██████████| 468/468 [00:00<00:00, 1834.03 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x157abd00] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x22ab4b40] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:14:58 ls/utils.py:151 Recording episode 26
+INFO 2026-11-28 17:14:58 le_timer.py:570 Cadence (episode 25): 29.82 Hz vs 30 Hz target · 468 ticks, 15.7 s measured · 0/467 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.9 ms)
+INFO 2026-11-28 17:15:15 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/509 [00:00<?, ? examples/s]Map:  38%|███▊      | 191/509 [00:00<00:00, 1873.15 examples/s]Map:  76%|███████▌  | 386/509 [00:00<00:00, 1911.70 examples/s]Map: 100%|██████████| 509/509 [00:00<00:00, 1857.68 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x111ed5c0] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x14f36b80] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:15:35 ls/utils.py:151 Recording episode 27
+INFO 2026-11-28 17:15:35 le_timer.py:570 Cadence (episode 26): 29.86 Hz vs 30 Hz target · 509 ticks, 17.0 s measured · 0/508 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 11.5 ms)
+INFO 2026-11-28 17:15:51 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Map:   0%|          | 0/486 [00:00<?, ? examples/s]Map:  39%|███▉      | 189/486 [00:00<00:00, 1869.44 examples/s]Map:  79%|███████▉  | 385/486 [00:00<00:00, 1913.09 examples/s]Map: 100%|██████████| 486/486 [00:00<00:00, 1855.67 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x1f9e8940] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x11824680] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:16:11 ls/utils.py:151 Recording episode 28
+INFO 2026-11-28 17:16:11 le_timer.py:570 Cadence (episode 27): 29.88 Hz vs 30 Hz target · 486 ticks, 16.2 s measured · 0/485 ticks over the 33.3 ms budget (work mean 2.9 ms, worst 4.4 ms)
+INFO 2026-11-28 17:16:24 ls/utils.py:151 Reset the environment
+Right arrow key pressed. Exiting loop...
+Escape key pressed. Stopping data recording...
+Map:   0%|          | 0/397 [00:00<?, ? examples/s]Map:  49%|████▊     | 193/397 [00:00<00:00, 1895.69 examples/s]Map:  97%|█████████▋| 387/397 [00:00<00:00, 1916.21 examples/s]Map: 100%|██████████| 397/397 [00:00<00:00, 1847.87 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 5
+Svt[info]: Number of PPCS 76
+Svt[info]: [asm level on system : up to avx2]
+Svt[info]: [asm level selected : up to avx2]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 0x11af8540] Starting second pass: moving the moov atom to the beginning of the file
+[mp4 @ 0x1c895640] Starting second pass: moving the moov atom to the beginning of the file
+INFO 2026-11-28 17:16:39 le_timer.py:570 Cadence (episode 28): 29.84 Hz vs 30 Hz target · 397 ticks, 13.3 s measured · 0/396 ticks over the 33.3 ms budget (work mean 3.0 ms, worst 4.3 ms)
+INFO 2026-11-28 17:16:39 le_timer.py:617 Cadence summary — whole run, 30 episodes · target 30 Hz (33.3 ms budget per tick): 15247 ticks, 15217 judged
+  effective cadence: 29.85 Hz over 509.7 s measured
+  ticks over the 33.3 ms work budget: 0/15217 (0.0%) — work mean 3.0 ms, worst 17.4 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 1872
+  loop-body steps (share of measured work):
+    observe      mean   1.59 ms · worst   8.68 ms ·  53.1% of work · 15247 calls
+    process_obs  mean   0.04 ms · worst   0.51 ms ·   1.2% of work · 15247 calls
+    teleop       mean   1.08 ms · worst   5.86 ms ·  36.1% of work · 15247 calls
+    send         mean   0.09 ms · worst   1.80 ms ·   2.9% of work · 15247 calls
+    record       mean   0.14 ms · worst   8.71 ms ·   4.6% of work · 15247 calls
+  pacing headroom: 30.5 ms slept per tick on average (max 32.4 ms) — near zero means the loop is saturated
+INFO 2026-11-28 17:16:39 ls/utils.py:151 Stop recording
+WARNING 2026-11-28 17:16:44 ls/utils.py:147 Text-to-speech command failed: ['spd-say', 'Stop recording', '--wait'] | Error: Command '['spd-say', 'Stop recording', '--wait']' timed out after 4.999971146986354 seconds
+INFO 2026-11-28 17:16:44 a_opencv.py:637 OpenCVCamera(/dev/video2) disconnected.
+INFO 2026-11-28 17:16:44 follower.py:221 my_follower SOFollower disconnected.
+INFO 2026-11-28 17:16:44 o_leader.py:144 my_leader SOLeader disconnected.
+INFO 2026-11-28 17:17:09 ls/utils.py:151 Exiting
+Escape key pressed. Stopping data recording...
+Escape key pressed. Stopping data recording...
+Pico after:  H->S 55994  S->H 167043  badH 0  badS 0  estop=0  BLOCKED 24 last=write id=6 ins=0x03 addr=48  HOLD 0 n=0 joint=0 why=- range=0 osc=0 slew=74 drop=0 fail=0 maintw=0

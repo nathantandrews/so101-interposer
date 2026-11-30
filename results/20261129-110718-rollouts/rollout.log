@@ -1,0 +1,51 @@
+INFO 2026-11-29 11:07:42 _rollout.py:250 Building rollout context...
+INFO 2026-11-29 11:07:42 /context.py:501 Loading policy from 'nathantandrews/act_so101_paperball'...
+INFO 2026-11-29 11:07:44 /context.py:538 Policy loaded: type=act, device=cuda
+INFO 2026-11-29 11:07:45 /context.py:647 Creating inference engine (type=sync)...
+INFO 2026-11-29 11:07:45 /factory.py:193 Creating inference engine: sync
+INFO 2026-11-29 11:07:45 ence/sync.py:71 SyncInferenceEngine initialized (device=cuda, action_keys=6)
+INFO 2026-11-29 11:07:45 /context.py:380 Connecting robot (so_follower)...
+INFO 2026-11-29 11:07:46 a_opencv.py:198 OpenCVCamera(/dev/video2) connected.
+INFO 2026-11-29 11:07:46 follower.py:128 my_follower SOFollower connected.
+INFO 2026-11-29 11:07:46 /context.py:382 Robot connected: so_follower
+INFO 2026-11-29 11:07:46 /context.py:385 Captured initial robot position (6 keys)
+INFO 2026-11-29 11:07:46 /context.py:672 Rollout context assembled successfully
+INFO 2026-11-29 11:07:46 _rollout.py:254 Rollout strategy: base
+INFO 2026-11-29 11:07:46 _rollout.py:255 Robot: so100_follower | FPS: 30 | Duration: 20.0s
+INFO 2026-11-29 11:07:46 ies/core.py:110 Starting inference engine...
+INFO 2026-11-29 11:07:46 ence/sync.py:87 Resetting sync inference state (policy + processors)
+INFO 2026-11-29 11:07:46 ence/sync.py:79 SyncInferenceEngine started (inline mode — no background thread)
+INFO 2026-11-29 11:07:46 ies/core.py:114 Inference engine started
+INFO 2026-11-29 11:07:46 gies/base.py:42 Base strategy ready
+INFO 2026-11-29 11:07:46 _rollout.py:270 Rollout setup complete, starting rollout...
+INFO 2026-11-29 11:07:46 gies/base.py:60 Base strategy control loop started
+WARNING 2026-11-29 11:07:51 le_timer.py:407 Control loop is running slower (7.5 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-29 11:07:51 t/status.py:113 Rollout: loop 22.0/30 Hz · over budget 1/109 · starved 0 · infer 685.1 ms (worst 1239.5) · process 1.69 GiB · GPU 0.36/1.7 GiB
+WARNING 2026-11-29 11:07:54 le_timer.py:407 Control loop is running slower (7.5 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-29 11:07:56 t/status.py:113 Rollout: loop 29.1/30 Hz · over budget 1/146 · starved 0 · infer 131.6 ms (worst 131.6) · process 1.69 GiB · GPU 0.36/1.7 GiB
+WARNING 2026-11-29 11:07:57 le_timer.py:407 Control loop is running slower (7.7 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-11-29 11:08:01 le_timer.py:407 Control loop is running slower (7.7 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-29 11:08:01 t/status.py:113 Rollout: loop 28.6/30 Hz · over budget 2/145 · starved 0 · infer 127.4 ms (worst 127.6) · process 1.69 GiB · GPU 0.36/1.7 GiB
+WARNING 2026-11-29 11:08:04 le_timer.py:407 Control loop is running slower (7.7 Hz) than the target FPS (30 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-11-29 11:08:06 gies/base.py:67 Duration limit reached (20s)
+INFO 2026-11-29 11:08:06 gies/base.py:93 Base strategy control loop ended
+INFO 2026-11-29 11:08:06 le_timer.py:617 Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 544 ticks, 543 judged
+  effective cadence: 27.19 Hz over 20.0 s measured
+  ticks over the 33.3 ms work budget: 5/543 (0.9%) — work mean 6.4 ms, worst 134.1 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 289
+  loop-body steps (share of measured work):
+    observe      mean   1.84 ms · worst   2.49 ms ·  21.4% of work · 544 calls
+    process_obs  mean   0.03 ms · worst   0.12 ms ·   0.3% of work · 544 calls
+    infer        mean   6.31 ms · worst 1239.75 ms ·  73.1% of work · 544 calls
+    send         mean   0.16 ms · worst   0.29 ms ·   1.9% of work · 544 calls
+    telemetry    mean   0.00 ms · worst   0.05 ms ·   0.0% of work · 544 calls
+    query        mean   0.02 ms · worst   0.06 ms ·   0.2% of work · 544 calls
+  pacing headroom: 28.1 ms slept per tick on average (max 30.0 ms) — near zero means the loop is saturated
+INFO 2026-11-29 11:08:06 ies/core.py:297 Stopping inference engine...
+INFO 2026-11-29 11:08:06 ence/sync.py:83 SyncInferenceEngine stopped
+INFO 2026-11-29 11:08:06 ies/core.py:319 Returning robot to initial position before shutdown...
+INFO 2026-11-29 11:08:09 ies/core.py:325 Disconnecting robot: disable_torque_on_disconnect=True; a prior hold command does not guarantee pose retention after disconnect
+INFO 2026-11-29 11:08:09 a_opencv.py:637 OpenCVCamera(/dev/video2) disconnected.
+INFO 2026-11-29 11:08:09 follower.py:221 my_follower SOFollower disconnected.
+INFO 2026-11-29 11:08:09 ies/base.py:102 Base strategy teardown complete
+INFO 2026-11-29 11:08:09 _rollout.py:283 Rollout finished
