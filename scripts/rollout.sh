@@ -2,10 +2,13 @@
 # Run the trained policy N times through the monitor and log, per rollout: task success (you answer y/n),
 # and the monitor's holds, slewed goals and dropped goals (false positives: the policy is legitimate).
 #   scripts/rollout.sh [N=40] [policy repo, default nathantandrews/act_so101_paperball]
+#   scripts/rollout.sh 10 nathantandrews/smolvla_so101_paperball     # SmolVLA: camera renamed to camera1
 # Before each rollout: paper ball back on its mark, arm at rest. Hand near the E-stop.
 set -e; source "$(dirname "$0")/env.sh"
 n=${1:-40}; policy=${2:-$HF_USER/act_so101_paperball}
 need "$FOLLOWER" "$CAMERA"
+extra=()
+case "$policy" in *smolvla*) extra=(--rename_map='{"observation.images.front": "observation.images.camera1"}') ;; esac
 out="$ROOT/results/$(date +%Y%m%d-%H%M%S)-rollouts"; mkdir -p "$out"
 csv="$out/rollouts.csv"; echo "i,success,holds,range,osc,slew,drop,fail" > "$csv"
 delta() {   # status line before, after -> "holds,range,osc,slew,drop,fail" differences
@@ -23,7 +26,7 @@ for i in $(seq 1 "$n"); do
   [ "$ans" = q ] && break
   before=$(pico_status)
   "$BIN/lerobot-rollout" --strategy.type=base --policy.path="$policy" \
-    "${FOLLOWER_ARGS[@]}" "${CAMERA_ARGS[@]}" \
+    "${FOLLOWER_ARGS[@]}" "${CAMERA_ARGS[@]}" "${extra[@]}" \
     --task="Pick up the paper ball and drop it into the box" --duration=20 >> "$out/rollout.log" 2>&1 || \
     echo "  (rollout exited with an error, see $out/rollout.log)"
   after=$(pico_status)
