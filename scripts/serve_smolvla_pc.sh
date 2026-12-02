@@ -12,10 +12,12 @@ CONFIG="$(cd "$(dirname "$0")/.." && pwd)/deploy/smolvla_server.yaml"
 [ -x "$WORK/.venv/bin/python" ] || { echo "no environment in $WORK: run scripts/train_smolvla_pc.sh first"; exit 1; }
 uv pip install --python "$WORK/.venv/bin/python" -q 'lerobot[dataset,training,smolvla,remote]==0.7.0'
 
-if command -v ufw >/dev/null && sudo -n true 2>/dev/null; then
-  sudo ufw status | grep -q "7447/tcp" || { echo "Opening TCP 7447 in ufw (local network only)"; sudo ufw allow from 192.168.0.0/16 to any port 7447 proto tcp; }
-elif command -v ufw >/dev/null; then
-  echo "If the laptop can't connect, open the port:  sudo ufw allow from 192.168.0.0/16 to any port 7447 proto tcp"
+lan=$(ip -4 route show scope link proto kernel | awk 'NR==1{print $1}')   # e.g. 10.0.16.0/20
+if command -v ufw >/dev/null; then
+  if [ -n "$lan" ] && ! sudo ufw status | grep -q "7447/tcp.*${lan%/*}"; then
+    echo "Opening TCP 7447 in ufw for the local network $lan only"
+    sudo ufw allow from "$lan" to any port 7447 proto tcp
+  fi
 fi
 echo "This PC's addresses (give one to the laptop as REMOTE=...):"
 ip -4 -o addr show scope global | awk '{print "  " $2 ": " $4}' | sed 's|/[0-9]*||'
