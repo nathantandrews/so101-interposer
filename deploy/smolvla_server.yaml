@@ -9,6 +9,7 @@ execution:
   supported_modes: [chunk]
   action_fps: 30.0
   warmup_calls: 2
+  action_deadline_s: 10.0           # matches the rollout client's 10 s request timeout
 zenoh:
   mode: peer
   listen_endpoints: ["tcp/0.0.0.0:7447"]

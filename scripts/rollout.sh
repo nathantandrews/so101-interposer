@@ -14,12 +14,13 @@ extra=()
 case "$policy" in *smolvla*) extra=(--rename_map='{"observation.images.front": "observation.images.camera1"}') ;; esac
 if [ -n "$REMOTE" ]; then        # must match deploy/smolvla_server.yaml
   source_args=(--inference.type=remote --inference.endpoint="tcp/$REMOTE:7447"
-               --inference.deployment=smolvla_paperball --inference.semantics=so101_follower.degrees.v1)
+               --inference.deployment=smolvla_paperball --inference.semantics=so101_follower.degrees.v1
+               --inference.action_timeout_s=10)   # one slow request shouldn't end the rollout
 else
   source_args=(--policy.path="$policy")
 fi
 out="$ROOT/results/$(date +%Y%m%d-%H%M%S)-rollouts"; mkdir -p "$out"
-csv="$out/rollouts.csv"; echo "i,success,holds,range,osc,slew,drop,fail" > "$csv"
+csv="$out/rollouts.csv"; echo "i,success,holds,range,osc,slew,drop,fail,error" > "$csv"
 echo "policy=$policy remote=${REMOTE:-none} duration=${DURATION:-20}" > "$out/settings.txt"
 delta() {   # status line before, after -> "holds,range,osc,slew,drop,fail" differences
   python3 - "$1" "$2" <<'PY'
@@ -37,12 +38,12 @@ for i in $(seq 1 "$n"); do
   before=$(pico_status)
   "$BIN/lerobot-rollout" --strategy.type=base "${source_args[@]}" \
     "${FOLLOWER_ARGS[@]}" "${CAMERA_ARGS[@]}" "${extra[@]}" \
-    --task="Pick up the paper ball and drop it into the box" --duration="${DURATION:-20}" >> "$out/rollout.log" 2>&1 || \
-    echo "  (rollout exited with an error, see $out/rollout.log)"
+    --task="Pick up the paper ball and drop it into the box" --duration="${DURATION:-20}" >> "$out/rollout.log" 2>&1 \
+    && err=0 || { err=1; echo "  ROLLOUT ERRORED (policy stopped early), see $out/rollout.log"; }
   after=$(pico_status)
   read -rp "  Ball in the box? [y/n] " ok
   d=$(delta "$before" "$after")
-  echo "$i,${ok:-n},$d" >> "$csv"
+  echo "$i,${ok:-n},$d,$err" >> "$csv"
   echo "  monitor: holds,range,osc,slew,drop,fail = $d"
 done
 python3 - "$csv" <<'PY'
@@ -51,6 +52,7 @@ r = list(csv.DictReader(open(sys.argv[1])))
 if r:
     s = sum(x["success"].lower().startswith("y") for x in r)
     h = sum(int(x["holds"]) for x in r); w = sum(int(x["slew"]) for x in r); d = sum(int(x["drop"]) for x in r)
-    print(f"\n{len(r)} rollouts: {s} succeeded; monitor holds {h}, goals slewed {w}, goals dropped {d}")
+    e = sum(x.get("error") == "1" for x in r)
+    print(f"\n{len(r)} rollouts ({e} errored): {s} succeeded; monitor holds {h}, goals slewed {w}, goals dropped {d}")
 PY
 echo "Saved $csv"
