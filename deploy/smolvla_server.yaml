@@ -1,0 +1,34 @@
+# lerobot-policy-server deployment for the SmolVLA paper-ball policy (LeRobot 0.7.0).
+# The client (lerobot-rollout --inference.type=remote on the laptop) must use the same deployment name and
+# semantics, and send exactly these features (camera "front" renamed to camera1).
+deployment: smolvla_paperball
+model:
+  repo_or_path: nathantandrews/smolvla_so101_paperball
+  device: cuda
+execution:
+  supported_modes: [chunk]
+  action_fps: 30.0
+  warmup_calls: 2
+zenoh:
+  mode: peer
+  listen_endpoints: ["tcp/0.0.0.0:7447"]
+semantics: so101_follower.degrees.v1
+features:
+  - name: observation.state
+    shape: [6]
+    dtype: float32
+    kind: tensor
+    names: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+    semantics: so101.joint_positions.degrees
+  - name: observation.images.camera1
+    shape: [480, 640, 3]
+    dtype: uint8
+    kind: rgb
+    semantics: camera.front.rgb
+action_feature:
+  name: action
+  shape: [6]
+  dtype: float32
+  kind: tensor
+  names: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+  semantics: so101.joint_goals.degrees
